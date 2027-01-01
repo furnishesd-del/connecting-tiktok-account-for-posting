@@ -26,3 +26,4 @@ Example: "USA, Centralia, 1962. In this town, they set the trash on fire. It nev
 - Write full, natural sentences joined with "so", "but" and "because". No one-word sentences in a row, and no stock lines like "You think it's over".
 - Keep real facts for the end, just before "see for yourself".
 - Don't show a reveal before the voice says it.
+- Build it around a person you care about and a choice you regret, not around a strange place. `nyos/audio/script.txt` is the model to follow.

@@ -80,3 +80,7 @@ The Indonesian tradition of keeping the dead at home. Finished video: `toraja/To
 ## nagoro
 
 The Japanese village where dolls replace the people who leave. Finished video: `nagoro/Nagoro_final.mp4`.
+
+## nyos
+
+The night Lake Nyos let out its gas, told through a candle on the floor. Finished video: `nyos/Nyos_final.mp4`.

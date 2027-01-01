@@ -1,0 +1,21 @@
+0|Where will you be born this time?
+.5|Cameroon.
+.5|Lake Nyos.
+.5|You're ten, and every night your grandma puts a candle on the floor.
+.3|She says, if the flame ever goes out by itself, don't ask why. Just run up the hill.
+.4|You think it's just a story, and your little brother laughs every time she says it.
+.45|Then one night, you hear a deep rumble from the lake. You look down, and the candle is out.
+.4|You grab your brother's arm and beg him to run. But he says it was only the wind, and he rolls over.
+.35|So you leave him there. And you run.
+.5|You climb until your legs give out, and you fall asleep in the grass.
+.4|When you wake up, it's too quiet. There are no birds. There aren't even any flies.
+.35|You walk back down, and everyone is lying exactly where they fell.
+.45|You open your front door, and your brother isn't in bed. He's on the floor, next to the candle, with a match in his hand.
+.35|He believed you. He just believed you too late.
+.6|Years later, you have a daughter, and every night you put a candle on the floor.
+.3|She asks you what it's for. And you say, if it ever goes out by itself, don't ask why. Just run up the hill.
+.35|She laughs, the same way he did.
+.4|So you smile, and you turn around to kiss her goodnight.
+.5|And behind you, the candle goes out.
+.8|This lake is real. In nineteen eighty six, it let out a cloud of gas that nobody could see, and by morning, more than seventeen hundred people were dead.
+.35|If you don't believe it, see for yourself. Search Lake Nyos.
