@@ -1,0 +1,31 @@
+{
+  "name": "centralia",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/balsamiq-sans": "^6.0.2",
+    "@fontsource/delius": "^6.0.0",
+    "@fontsource/eb-garamond": "^6.0.3",
+    "@fontsource/grandstander": "^6.0.2",
+    "@fontsource/handlee": "^6.0.0",
+    "@fontsource/itim": "^6.0.3",
+    "@fontsource/libre-baskerville": "^6.0.2",
+    "@fontsource/mali": "^6.0.3",
+    "@fontsource/pangolin": "^6.0.2",
+    "@fontsource/patrick-hand": "^6.0.2",
+    "@fontsource/playpen-sans": "^6.0.0",
+    "@fontsource/short-stack": "^6.0.0",
+    "@fontsource/sniglet": "^6.0.0",
+    "@napi-rs/canvas": "^1.2.1",
+    "d3-geo": "^3.1.2",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  }
+}
