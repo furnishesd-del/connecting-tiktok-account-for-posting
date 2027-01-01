@@ -29,6 +29,17 @@ for f in part*.mp4; do echo "file '$f'"; done > parts.txt
 ffmpeg -y -f concat -safe 0 -i parts.txt -i audio/final.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -movflags +faststart Centralia_final.mp4
 ```
 
+## yungay/
+
+"Yungay": the town in Peru buried by a mountain in 1970 (1:25, 1080x1920). Same style, with the lullaby as music.
+
+- `Yungay_final.mp4`: the finished video
+- `shots.mjs`, `art.mjs`: shots, captions and timing; the mountain, town, people and avalanche
+- `audio.py`: lullaby arrangement, siren and effects, mixed with the voiceover
+- `audio/vo.mp3`, `audio/sirenA.mp3`: voiceover and siren wail (ElevenLabs)
+
+Uses the engine and packages in `centralia/`, so run `npm install` there first. Rebuild from `yungay/` with the same steps as Centralia, after also running `ffmpeg -y -i audio/sirenA.mp3 -ac 1 -ar 44100 audio/sirenA.wav`.
+
 ## sounds/
 
 - `siren.mp3`: the dramatic siren hit (4.6 s), made by `siren.py`
