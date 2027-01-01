@@ -42,3 +42,8 @@ Use these for every new video in this series.
 - Suggest a pinned comment for each video, such as "Where should you be born next?", and pick the next country from the top answer.
 - Suggest spreading posts out to 1 or 2 a day. The user decides the times.
 - When a video does well, make the next one with the same kind of story.
+
+# Lip sync
+
+- When a character says a line, sync their mouth to the voice: run `../shared/lips.sh` in the video folder (it downloads Rhubarb Lip Sync if needed), call `Q.loadLips('.', P)` after `st.done()`, and use `mouth: Q.lip()` on whoever is talking.
+- Draw talking faces about 60 px higher, so the caption doesn't cover the mouth.

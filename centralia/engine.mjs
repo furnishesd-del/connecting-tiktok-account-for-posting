@@ -104,6 +104,9 @@ function eye(c,x,o){const w=o.wide||0,bl=cl(o.blink||0),ew=54+w*3,eh=lerp(31,49,
   L(c,[[x-44,-eh-4-bl*18],[x-4,-eh-20-bl*18],[x+42,-eh-6-bl*18]],2.2)
   L(c,[[x-34,eh*.7+22+bl*14],[x+6,eh*.7+29+bl*14],[x+40,eh*.7+20+bl*14]],2.2)}
 function mouth(c,m,y,o){const k=o.mw||1
+  if(Array.isArray(m)){const[w,hh,te,to]=m;if(hh<5)return mouth(c,'flat',y,{...o,mw:w/46}) // lip sync: [half width, half height, teeth, tongue]
+    S(c,[[0,y-hh*.9],[w*.55,y-hh*.8],[w,y-hh*.1],[w*.62,y+hh*.8],[0,y+hh],[-w*.62,y+hh*.8],[-w,y-hh*.1],[-w*.55,y-hh*.8]],{f:'#15130f',lw:3.8,shade:x=>{if(to>.05)el(x,0,y+hh*(1.15-.5*to),w*.6,hh*.55,'#4a2620');if(te>.05){const H=Math.min(22,hh*.9)*te;for(let i=-3;i<=3;i++){if(o.gap&&i===1)continue;const q=w*.3;S(x,box(i*q-q/2,y-hh,q,H+hh*.12),{f:'#d9d8cb',lw:1.6,sm:false,sk:false})}}}})
+    L(c,[[-w*.4,y+hh+12],[0,y+hh+16],[w*.4,y+hh+12]],2);return}
   if(m==='smile'||m==='grin'){const gw=(m==='grin'?76:58)*k
     S(c,[[-gw,y-14],[-gw*.4,y-2],[gw*.4,y-2],[gw,y-16],[gw*.6,y+26],[0,y+(m==='grin'?42:32)],[-gw*.6,y+26]],{f:'#15130f',lw:3.4,shade:x=>{for(let i=-3;i<=3;i++){if(o.gap&&i===1)continue;const tw=gw*.27;S(x,box(i*tw-tw/2,y-14,tw,m==='grin'?30:24),{f:'#d9d8cb',lw:1.8,sm:false,sk:false})}if(m==='grin')for(let i=-2;i<=2;i++)S(x,box(i*gw*.26-gw*.13,y+24,gw*.26,20),{f:'#bfbeb1',lw:1.6,sm:false,sk:false})}})
     L(c,[[-gw-10,y-26],[-gw-2,y-12],[-gw+4,y-4]],2.6);L(c,[[gw+10,y-28],[gw+2,y-14],[gw-4,y-4]],2.6)
