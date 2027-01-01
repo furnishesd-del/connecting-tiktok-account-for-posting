@@ -11,3 +11,13 @@ Write every TikTok caption in this style:
 - Keep the facts true to the video.
 
 Example: "USA, Centralia, 1962. In this town, they set the trash on fire. It never went out. #geography #horror #animation"
+
+# Sound
+
+- The alarm (`sounds/alarm.mp3`) plays once, when the globe goes grey. It fades out while the lullaby fades in.
+- After that, only the lullaby and the voice. No more alarms, stings or other effects.
+- The voice is pitched down a little. `shared/audio.py` does all of this.
+
+# Story
+
+- When it fits, loop the story: a parent says a line to you at seven, and at the end you (or your child) say the same line.

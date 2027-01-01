@@ -56,3 +56,22 @@ python3 lullaby.py lullaby.wav
 ## pfp/
 
 Cartoon Earth profile pictures, drawn by `centralia/earth.mjs` (run it from `centralia/`).
+
+## shared
+
+Parts every new video uses. Run them from inside a video's folder.
+
+- `story.mjs`: globe opening, captions matched to the voice, shot list, phone ending.
+- `render.mjs k n`: renders part k of n.
+- `sheet.mjs out.png from to fracs cols`: preview sheet of shots.
+- `audio.py name`: deeper voice, the alarm once, then the lullaby. Reads `audio/plan.json`, writes `audio/mix.wav`.
+
+`sounds/alarm.mp3` is the alarm that plays when the globe goes grey.
+
+## potosi
+
+The Bolivian mine with a devil statue. Finished video: `potosi/Potosi_final.mp4`.
+
+## toraja
+
+The Indonesian tradition of keeping the dead at home. The finished video will be `toraja/Toraja_final.mp4`.
