@@ -40,7 +40,7 @@ Use these for every new video in this series.
 - Give every video the same signature: a green-eyed kid in the last shot.
 - Mix well-known countries (USA, Mexico, India, Brazil, Philippines) with hidden places.
 - Suggest a pinned comment for each video, such as "Where should you be born next?", and pick the next country from the top answer.
-- Suggest spreading posts out to 1 or 2 a day. The user decides the times.
+- The user wants 5 videos a day, spread out instead of back to back. The user decides the times.
 - When a video does well, make the next one with the same kind of story.
 
 # Lip sync
