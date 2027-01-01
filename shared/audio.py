@@ -47,7 +47,8 @@ def play(bars,t0,tr=0,g=1.,beat=B,wrong=0,pg=1.):
             for h in H[b]:f=hz(h)*(1+(.0035 if c else -.0035));pad[:,c]+=en*sum(np.sin(2*np.pi*f*r*t+.5*np.sin(2*np.pi*(.31+.07*r)*t+c)+r)/r**1.6 for r in(1,2,3))
         low[:]+=en*np.sin(2*np.pi*hz(BASS[b]-12 if BASS[b]>40 else BASS[b])*t)
     return a+3*beat
-T=play(range(12),6.9);T=play(range(8),T,-12,1.05,.88,1,1.25);T=play(range(8,12),T,0,1,.88,1,1.1);play([0,1,2,3,8,9,10,11],T,0,.95,.84,1,1)
+T=play(range(12),6.9);T=play(range(8),T,-12,1.05,.88,1,1.25);T=play(range(8,12),T,0,1,.88,1,1.1);T=play([0,1,2,3,8,9,10,11],T,0,.95,.84,1,1)
+while T<D:T=play(range(12),T,0,.95,.84,1,1) # long videos: keep playing to the end
 y=bx.copy()
 for c in(0,1):
     Ln=int(3.2*SR);ir=bp(R.standard_normal(Ln)*np.exp(-np.arange(Ln)/SR*1.6),250,3800);ir/=np.sqrt((ir**2).sum());n_=len(y)+Ln;y[:,c]+=.5*np.fft.irfft(np.fft.rfft(bx[:,c],n_)*np.fft.rfft(ir,n_),n_)[:len(y)]
