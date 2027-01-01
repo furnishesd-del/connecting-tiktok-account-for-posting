@@ -39,3 +39,7 @@ cd sounds
 python3 siren.py siren.wav
 python3 siren_long.py siren.wav siren_long.wav
 ```
+
+## pfp/
+
+Cartoon Earth profile pictures, drawn by `centralia/earth.mjs` (run it from `centralia/`).
