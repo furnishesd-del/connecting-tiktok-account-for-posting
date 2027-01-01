@@ -33,11 +33,13 @@ ffmpeg -y -f concat -safe 0 -i parts.txt -i audio/final.wav -map 0:v -map 1:a -c
 
 - `siren.mp3`: the dramatic siren hit (4.6 s), made by `siren.py`
 - `siren_long.mp3`: the full-length version with spikes, made by `siren_long.py`. Timed to the Centralia video, starting 6 seconds in.
+- `lullaby.mp3`: original creepy music box tune (34 s), made by `lullaby.py`
 
 ```sh
 cd sounds
 python3 siren.py siren.wav
 python3 siren_long.py siren.wav siren_long.wav
+python3 lullaby.py lullaby.wav
 ```
 
 ## pfp/
