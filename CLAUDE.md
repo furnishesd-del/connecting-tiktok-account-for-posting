@@ -16,7 +16,8 @@ Example: "USA, Centralia, 1962. In this town, they set the trash on fire. It nev
 
 - The alarm (`sounds/alarm.mp3`) plays once, when the globe goes grey. It fades out while the lullaby fades in.
 - After that, only the lullaby and the voice. No more alarms, stings or other effects.
-- The voice is pitched down a little. `shared/audio.py` does all of this.
+- Use a narrator that is naturally deep (around 85 to 90 Hz), not a higher voice pitched down. Pitching down sounded off.
+- `shared/audio.py` mixes all of this.
 
 # Story
 

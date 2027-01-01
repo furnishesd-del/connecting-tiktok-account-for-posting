@@ -1,6 +1,6 @@
 # sound for a video folder: voice (a little deeper), the alarm once as the globe goes grey, then only the lullaby. writes audio/mix.wav
 import numpy as np,wave,json,subprocess,sys
-SR=44100;P=json.load(open('audio/plan.json'));D=P['DUR'];N=int(D*SR);t=np.arange(N)/SR;PITCH=.905   # about 1.7 semitones down, same speed
+SR=44100;P=json.load(open('audio/plan.json'));D=P['DUR'];N=int(D*SR);t=np.arange(N)/SR;PITCH=P.get('pitch',.905)   # about 1.7 semitones down, same speed
 def load(p,ch=1,af=None):
     r=subprocess.run(['ffmpeg','-v','error','-i',p,*(['-af',af] if af else []),'-ac',str(ch),'-ar',str(SR),'-f','s16le','-'],capture_output=True,check=True).stdout
     x=np.frombuffer(r,np.int16)/32768.;return x if ch==1 else x.reshape(-1,ch)
@@ -13,7 +13,8 @@ def lag(a,b,m=6000):   # samples b is late against a (loudness shape), so the de
     e=lambda x:np.sqrt(np.maximum(ma(x**2,441),0))[::44];A,B=e(a),e(b);n=min(len(A),len(B));A=A[:n]-A[:n].mean();B=B[:n]-B[:n].mean();k=m//44;c=[(A[k:n-k]*B[k+d:n-k+d]).sum() for d in range(-k,k+1)];return (int(np.argmax(c))-k)*44
 SRC={};vo=np.zeros(N)
 for k,p in(('m','audio/vo.mp3'),('y','../yungay/audio/vo.mp3')):
-    a=load(p);b=load(p,1,DEEP);d=lag(a,b);b=np.concatenate([b[d:],np.zeros(d)]) if d>=0 else np.concatenate([np.zeros(-d),b]);print(k,'shift was',d,'samples');SRC[k]=b/np.sqrt((b[np.abs(b)>.02]**2).mean())*.16
+    if k not in{v[0] for v in P['vo']}:continue
+    a=load(p);b=load(p,1,DEEP) if PITCH!=1 else load(p,1,'highpass=f=45');d=lag(a,b) if PITCH!=1 else 0;b=np.concatenate([b[d:],np.zeros(d)]) if d>=0 else np.concatenate([np.zeros(-d),b]);print(k,'shift was',d,'samples');SRC[k]=b/np.sqrt((b[np.abs(b)>.02]**2).mean())*.16
 for s,a,b,at in P['vo']:
     x=SRC[s][int(a*SR):int(b*SR)].copy();f=int(.01*SR);x[:f]*=np.linspace(0,1,f);x[-f:]*=np.linspace(1,0,f);i=int(at*SR);vo[i:i+len(x)]+=x[:max(0,N-i)]
 on=np.abs(vo)>.012;lv=ma(np.where(on,vo**2,0),int(1.6*SR))/np.maximum(ma(on*1.,int(1.6*SR)),.01);vo*=ma(np.clip(.16/np.sqrt(lv+1e-7),.8,1.78),26461)

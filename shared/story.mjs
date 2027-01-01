@@ -35,14 +35,15 @@ export const opening=(o,first)=>(c,t)=>{const z=t>GREY?1+.13*ease((t-GREY)/2.4):
 const YW=[['You',41.68,41.78],['think',41.8,41.98],["it's",42.0,42.2],['over',42.3,42.71],['But',42.88,43.0],['that',43.02,43.2],['was',43.24,43.4],['only',43.5,43.9],['the',43.96,44.08],['beginning',44.1,44.77],['And',65.4,65.5],['the',65.52,65.66],['creepiest',65.68,66.1],['part',66.14,66.59],['See',73.44,73.7],['for',73.74,73.9],['yourself',73.95,74.5],['Search',74.68,74.92]]
 export const Y={over:['y',41.6,44.86],creep:['y',65.32,66.7],see:['y',73.38,74.94]}
 const nz=s=>s.toLowerCase().replace(/[^a-z0-9í]/g,'')
-export function plan(dir,segs,chunks,tail=2.4){const MW=JSON.parse(fs.readFileSync(dir+'/audio/words.json')),vo=[['y',0,1.88,0],['m',0,.95,3.74],['m',1.0,2.2,4.8]];let T=START;const ws=[]
+export function plan(dir,segs,chunks,tail=2.4){const MW=JSON.parse(fs.readFileSync(dir+'/audio/words.json')),own=MW[0][0]==='Where',vo=own?[[0,6,0],[7,7,3.74],[8,8,4.8]].map(([a,b,t])=>['m',Math.max(0,MW[a][1]-.05),MW[b][2]+.12,t]):[['y',0,1.88,0],['m',0,.95,3.74],['m',1.0,2.2,4.8]];let T=START;if(own&&!segs)segs=[['m',MW[9][1]-.04,MW[MW.length-1][2]+.1]];
+  const ws=[]
   for(const[s,a,b,g=0]of segs){T+=g;vo.push([s,a,b,T]);for(const w of s==='y'?YW:MW)if(w[1]>=a-.001&&w[2]<=b+.06)ws.push([w[0],w[1]-a+T,w[2]-a+T]);T+=b-a}
   let i=0;const caps=chunks.map(q_=>{const[w_,s=w_]=q_.split('>'),k=w_.split(' ').map(nz),a=i;for(const q of k){if(nz(ws[i]?.[0]||'')!==q)throw Error(`caption "${s}": expected ${q}, voice says ${ws[i]?.[0]} (#${i})`);i++}return{s,a:ws[a][1]-.05,e:ws[i-1][2]}});if(i!==ws.length)throw Error('words left over: '+ws.slice(i).map(w=>w[0]))
   caps.forEach((q,j)=>{const n=caps[j+1];q.b=Math.min(q.e+.34,n?n.a-.001:99)})
-  return{caps,DUR:Math.ceil((T+tail)*FPS)/FPS,vo}}
+  return{own,caps,DUR:Math.ceil((T+tail)*FPS)/FPS,vo}}
 export function story(dir,P,intro){const shots=[{t0:0,fn:intro,z:[1,1],c:[288,430],sh:0,v:.1,id:0}];let j=0
   const add=(cap,fn,o={})=>{let k=j;while(k<P.caps.length&&P.caps[k].s!==cap)k++;if(k===P.caps.length)throw Error('no caption '+cap);j=k;const t0=Math.round((P.caps[k].a+(o.d||0))*FPS)/FPS;shots.push({t0,fn,z:o.z||[1,1.07],c:o.c||[288,430],sh:o.sh||0,v:o.v??.62,id:shots.length,cap})}
-  const done=()=>{shots.forEach((s,i)=>{s.t1=shots[i+1]?.t0??P.DUR;if(s.t1-s.t0<.3)throw Error('short shot '+s.cap+' '+(s.t1-s.t0))});fs.writeFileSync(dir+'/audio/plan.json',JSON.stringify({DUR:P.DUR,vo:P.vo}))}
+  const done=()=>{shots.forEach((s,i)=>{s.t1=shots[i+1]?.t0??P.DUR;if(s.t1-s.t0<.3)throw Error('short shot '+s.cap+' '+(s.t1-s.t0))});fs.writeFileSync(dir+'/audio/plan.json',JSON.stringify({DUR:P.DUR,vo:P.vo,...(P.own?{pitch:1}:{})}))}
   const draw=(c,T)=>{const s=shots.find(s=>T>=s.t0-1e-6&&T<s.t1-1e-6)||shots[shots.length-1],t=T-s.t0,d=s.t1-s.t0,u=t/d,z=lerp(s.z[0],s.z[1],u)
     c.save();c.fillStyle='#000';c.fillRect(0,0,W,HH);c.save();if(s.sh)c.translate(noise(T*17)*s.sh,noise(T*17+40)*s.sh);c.translate(s.c[0],s.c[1]);c.scale(z,z);c.translate(-s.c[0],-s.c[1]);s.fn(c,t,u,d);c.restore();E.vignette(c,s.v)
     const q=P.caps.find(q=>T>=q.a-1e-6&&T<q.b);if(q){const k=.62+.38*back((T-q.a+.033)/.12);at(c,288,642,Math.min(k,1.05),0,()=>{c.font='49px Cap';c.textAlign='center';c.letterSpacing='.8px';c.save();c.shadowColor='rgba(0,0,0,.95)';c.shadowBlur=7*SC;c.shadowOffsetX=2.5*SC;c.shadowOffsetY=3*SC;c.fillStyle='#f6f4ea';c.fillText(q.s,0,0);c.restore();c.strokeStyle='rgba(10,10,8,.55)';c.lineWidth=1.6;c.strokeText(q.s,0,0);c.fillStyle='#f6f4ea';c.fillText(q.s,0,0);c.letterSpacing='0px'})}

@@ -1,0 +1,21 @@
+0|Where will you be born this time?
+.5|Indonesia.
+.5|Toraja.
+.5|You're seven, and grandma is in bed. Every night, your mom brings her dinner. Rice. Tea.
+.3|And every night, grandma doesn't eat.
+.3|You say, mom, she isn't moving. Your mom smiles.
+.3|She says, she's not dead. She's only sick.
+.35|She's been sick for two years.
+.35|Here, nobody is dead until the funeral. And a funeral can take dozens of buffalo.
+.3|So the family saves up, and grandma waits. Guests say hello to her. You say goodnight to her.
+.35|Then, finally, they bury her in a cliff, with a wooden doll to watch over her.
+.45|You think it's over. But that was only the beginning.
+.45|A few years later, they open the grave. They take her out.
+.25|They brush her hair. They give her new clothes. And everyone smiles for a family photo.
+.45|Years go by. Now you're old, and you're in bed.
+.3|Your daughter brings you dinner. Rice. Tea.
+.3|And a little girl says, mom, she isn't moving. Your daughter smiles.
+.3|She's not dead. She's only sick.
+.5|And the creepiest part? This is real.
+.3|And to them, it isn't scary. It's love.
+.45|See for yourself. Search Toraja.
