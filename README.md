@@ -28,3 +28,14 @@ seq 0 11 | xargs -P4 -I{} node render.mjs {} 12
 for f in part*.mp4; do echo "file '$f'"; done > parts.txt
 ffmpeg -y -f concat -safe 0 -i parts.txt -i audio/final.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -movflags +faststart Centralia_final.mp4
 ```
+
+## sounds/
+
+- `siren.mp3`: the dramatic siren hit (4.6 s), made by `siren.py`
+- `siren_long.mp3`: the full-length version with spikes, made by `siren_long.py`. Timed to the Centralia video, starting 6 seconds in.
+
+```sh
+cd sounds
+python3 siren.py siren.wav
+python3 siren_long.py siren.wav siren_long.wav
+```
