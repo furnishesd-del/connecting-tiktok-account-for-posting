@@ -27,3 +27,18 @@ Example: "USA, Centralia, 1962. In this town, they set the trash on fire. It nev
 - Keep real facts for the end, just before "see for yourself".
 - Don't show a reveal before the voice says it.
 - Build it around a person you care about and a choice you regret, not around a strange place. `nyos/audio/script.txt` is the model to follow.
+
+# Getting more views
+
+Use these for every new video in this series.
+
+- Keep the spinning globe, but make it fast: the country is named by 2 seconds and the story starts by 4.
+- Open with "Spin the globe. You wake up in..." instead of "Where will you be born this time?", which other accounts already use. (`shared/story.mjs`, `shared/audio.py` and `shared/voice.py` are still built around the old line and its timing, so update them first.)
+- Put the rule in the first line of the story, as in "If the candle goes out, run."
+- First scare by 15 seconds. Whole video 65 to 75 seconds.
+- End on a shot that runs straight back into the spinning globe, so it loops.
+- Give every video the same signature: a green-eyed kid in the last shot.
+- Mix well-known countries (USA, Mexico, India, Brazil, Philippines) with hidden places.
+- Suggest a pinned comment for each video, such as "Where should you be born next?", and pick the next country from the top answer.
+- Suggest spreading posts out to 1 or 2 a day. The user decides the times.
+- When a video does well, make the next one with the same kind of story.
