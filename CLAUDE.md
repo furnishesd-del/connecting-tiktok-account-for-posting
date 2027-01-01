@@ -22,3 +22,7 @@ Example: "USA, Centralia, 1962. In this town, they set the trash on fire. It nev
 # Story
 
 - When it fits, loop the story: a parent says a line to you at seven, and at the end you (or your child) say the same line.
+- Tell one connected story: a strange rule, a question, a choice, what it leads to, and an ending that calls back to the start. Don't list facts.
+- Write full, natural sentences joined with "so", "but" and "because". No one-word sentences in a row, and no stock lines like "You think it's over".
+- Keep real facts for the end, just before "see for yourself".
+- Don't show a reveal before the voice says it.

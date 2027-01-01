@@ -1,0 +1,22 @@
+0|Where will you be born this time?
+.5|Japan.
+.5|Nagoro.
+.5|You're twelve, and there are only two students left in your whole school. You, and your best friend Kenji.
+.3|Every morning, you wave to the old man at the bus stop, but he never waves back.
+.3|So one day, you walk right up to him, and you finally see why.
+.35|His face is made of cloth.
+.45|You run home and tell your mom, but she isn't surprised.
+.25|She says the real man died last winter, and a neighbor made a doll to take his place.
+.3|You ask her why. And she says, so nobody ever really leaves.
+.45|After that, you see them everywhere. By the river. In the fields. And every time someone dies or moves away, there's one more.
+.4|Then your school closes, because there's nobody left to teach.
+.3|So on the last day, you and Kenji make two dolls, and you dress them in your own clothes.
+.25|You sit them at your desks, you turn off the lights, and you move to the city.
+.5|Years later, you come back with your daughter. The village looks full of people, but nobody moves.
+.35|You take her to your old classroom, and two kids are still sitting there.
+.35|You grew up. They didn't.
+.35|She asks why you left them here. And you hear yourself say, so nobody ever really leaves.
+.45|When it gets dark, you walk back past the bus stop. The old man is still there, so you wave, just like you used to.
+.5|And this time, he waves back.
+.7|This village is real. About twenty five people live there, with around three hundred and fifty dolls.
+.35|If you don't believe it, see for yourself. Search Nagoro.

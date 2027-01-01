@@ -11,7 +11,7 @@ for line in open('audio/script.txt'):
     line=line.strip()
     if not line:continue
     gap,text=line.split('|',1);g=np.zeros(int(float(gap)*SR),np.float32);out.append(g);T+=len(g)
-    a,sr,t=k.create_timed(text,V,.93,sentence_pause=.3);assert sr==SR
+    a,sr,t=k.create_timed(text,V,float(os.environ.get('SPEED','.93')),sentence_pause=.3);assert sr==SR
     gs=[];cur=None
     for q in t:
         if q.phoneme==' ':cur=None;continue

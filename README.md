@@ -76,3 +76,7 @@ The Bolivian mine with a devil statue. Finished video: `potosi/Potosi_final.mp4`
 ## toraja
 
 The Indonesian tradition of keeping the dead at home. Finished video: `toraja/Toraja_final.mp4`.
+
+## nagoro
+
+The Japanese village where dolls replace the people who leave. Finished video: `nagoro/Nagoro_final.mp4`.
