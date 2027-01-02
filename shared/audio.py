@@ -1,6 +1,6 @@
 # sound for a video folder: voice (a little deeper), the alarm once as the globe goes grey, then only the lullaby. writes audio/mix.wav
 import numpy as np,wave,json,subprocess,sys
-SR=44100;P=json.load(open('audio/plan.json'));D=P['DUR'];N=int(D*SR);t=np.arange(N)/SR;PITCH=P.get('pitch',.905)   # about 1.7 semitones down, same speed
+SR=44100;P=json.load(open('audio/plan.json'));D=P['DUR'];N=int(D*SR);t=np.arange(N)/SR;PITCH=P.get('pitch',.905);T0,T1,GR=P.get('op',[3.72,4.80,6.0]);T0=T0 or 3.72;T1=T1 or 4.80;FAST=GR<5;LU=GR+.9   # about 1.7 semitones down, same speed
 def load(p,ch=1,af=None):
     r=subprocess.run(['ffmpeg','-v','error','-i',p,*(['-af',af] if af else []),'-ac',str(ch),'-ar',str(SR),'-f','s16le','-'],capture_output=True,check=True).stdout
     x=np.frombuffer(r,np.int16)/32768.;return x if ch==1 else x.reshape(-1,ch)
@@ -19,7 +19,7 @@ for s,a,b,at in P['vo']:
     x=SRC[s][int(a*SR):int(b*SR)].copy();f=int(.01*SR);x[:f]*=np.linspace(0,1,f);x[-f:]*=np.linspace(1,0,f);i=int(at*SR);vo[i:i+len(x)]+=x[:max(0,N-i)]
 on=np.abs(vo)>.012;lv=ma(np.where(on,vo**2,0),int(1.6*SR))/np.maximum(ma(on*1.,int(1.6*SR)),.01);vo*=ma(np.clip(.16/np.sqrt(lv+1e-7),.8,1.78),26461)
 # ---------------- alarm: once, fading out while the lullaby fades in
-GO=6.03;al=load('../sounds/alarm.mp3',2);al=al[int(np.argmax(np.abs(al).max(1)>.02)):];al=al/np.sqrt((al**2).mean())*.2;n=len(al);x=np.arange(n)/SR;L=n/SR;al*=(np.cos(np.clip((x-.95)/(L-.95),0,1)*np.pi/2)**1.3)[:,None];al[:60]*=np.linspace(0,1,60)[:,None]
+GO=GR+.03;HOLD=.7 if FAST else .95;al=load('../sounds/alarm.mp3',2);al=al[int(np.argmax(np.abs(al).max(1)>.02)):];al=al/np.sqrt((al**2).mean())*.2;al=al[:int(2.1*SR)] if FAST else al;n=len(al);x=np.arange(n)/SR;L=n/SR;al*=(np.cos(np.clip((x-HOLD)/(L-HOLD),0,1)*np.pi/2)**1.3)[:,None];al[:60]*=np.linspace(0,1,60)[:,None]
 sir=np.zeros((N,2));i=int(GO*SR);sir[i:i+n]=al
 # ---------------- lullaby (same tune as sounds/lullaby.py), all the way through
 B=.84;R=np.random.default_rng(3);hz=lambda m:440*2**((m-69)/12)
@@ -47,29 +47,29 @@ def play(bars,t0,tr=0,g=1.,beat=B,wrong=0,pg=1.):
             for h in H[b]:f=hz(h)*(1+(.0035 if c else -.0035));pad[:,c]+=en*sum(np.sin(2*np.pi*f*r*t+.5*np.sin(2*np.pi*(.31+.07*r)*t+c)+r)/r**1.6 for r in(1,2,3))
         low[:]+=en*np.sin(2*np.pi*hz(BASS[b]-12 if BASS[b]>40 else BASS[b])*t)
     return a+3*beat
-T=play(range(12),6.9);T=play(range(8),T,-12,1.05,.88,1,1.25);T=play(range(8,12),T,0,1,.88,1,1.1);T=play([0,1,2,3,8,9,10,11],T,0,.95,.84,1,1)
+T=play(range(12),LU);T=play(range(8),T,-12,1.05,.88,1,1.25);T=play(range(8,12),T,0,1,.88,1,1.1);T=play([0,1,2,3,8,9,10,11],T,0,.95,.84,1,1)
 while T<D:T=play(range(12),T,0,.95,.84,1,1) # long videos: keep playing to the end
 y=bx.copy()
 for c in(0,1):
     Ln=int(3.2*SR);ir=bp(R.standard_normal(Ln)*np.exp(-np.arange(Ln)/SR*1.6),250,3800);ir/=np.sqrt((ir**2).sum());n_=len(y)+Ln;y[:,c]+=.5*np.fft.irfft(np.fft.rfft(bx[:,c],n_)*np.fft.rfft(ir,n_),n_)[:len(y)]
 y=y[:N]+pad*.032+low[:,None]*.11+.05*np.sin(2*np.pi*41.2*t)[:,None]
 wb=(.0016*np.sin(2*np.pi*.55*t)+.0004*np.sin(2*np.pi*5.3*t))*(1+1.1*t/D)+.002;mus=np.stack([np.interp(t-wb,t,y[:,c]) for c in(0,1)],1)
-mus*=(np.sin(np.clip((t-6.9)/1.7,0,1)*np.pi/2)**1.4)[:,None];mus/=np.abs(mus).max()
+mus*=(np.sin(np.clip((t-LU)/1.7,0,1)*np.pi/2)**1.4)[:,None];mus/=np.abs(mus).max()
 # ---------------- globe ticks before the alarm
 fx=np.zeros(N)
 def put(x,at,g):i=int(at*SR);fx[i:i+len(x)]+=x*g
 t_=lambda d:np.arange(int(d*SR))/SR;rng=np.random.default_rng(11)
 def ding(f,d):x=t_(d);return sum(a*np.sin(2*np.pi*f*m*x)*np.exp(-x*k) for m,a,k in((1,1,4),(2.01,.4,7),(3.9,.2,11)))
 last=None
-for i in range(int(3.72*SR/100)):
-    u=min(1,i*100/SR/3.7);q=int((720*(1-u)**2.6)//13)
+for i in range(int(T0*SR/100)):
+    u=min(1,i*100/SR/(T0-.02));q=int(((400 if FAST else 720)*(1-u)**2.6)//13)
     if last is not None and q!=last:x=t_(.035);put((np.sin(2*np.pi*(2000+300*(q%2))*x)+.4*rng.standard_normal(len(x)))*np.exp(-x*190),i*100/SR,.09)
     last=q
-put(ding(880,1.4),3.72,.10);put(ding(1174,1),4.84,.07);fx*=(t<6.0)
+put(ding(880,1.4),T0,.10);put(ding(1174,1),T1+.04,.07);fx*=(t<GR)
 # ---------------- mix
 en=np.sqrt(np.maximum(ma(vo**2,4411),0));dk=ma(1-np.clip(en/.05,0,1),6615);end=np.clip((D-.05-t)/.9,0,1)
-still=1-np.clip((t-5.97)/.01,0,1)*np.clip((GO-.002-t)/.001,0,1)
+still=1-np.clip((t-GO+.06)/.01,0,1)*np.clip((GO-.002-t)/.001,0,1)
 bed=mus*(.40+.20*dk)[:,None];st=(vo+fx)[:,None]+bed+sir;st=np.tanh(st*1.05)*(end*still)[:,None];st/=np.abs(st).max()/.89
 o=wave.open('audio/mix.wav','wb');o.setnchannels(2);o.setsampwidth(2);o.setframerate(SR);o.writeframes((st*32767).astype('<i2').tobytes());o.close();np.save('/tmp/vo_%s.npy'%sys.argv[1],vo.astype(np.float32))
-db=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9);sp=en>.05;print('dur %.2f voice %.1f  music under voice %.1f  alarm %.1f'%(D,db(vo[sp]),db(bed[sp]),db(sir[int(6.03*SR):int(7.2*SR)])))
-for a in np.arange(6,9.5,.5):k=(t>=a)&(t<a+.5);print('%.1f alarm %.0f lullaby %.0f voice %.0f'%(a,db(sir[k]),db(bed[k]),db(vo[k])))
+db=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9);sp=en>.05;print('dur %.2f voice %.1f  music under voice %.1f  alarm %.1f'%(D,db(vo[sp]),db(bed[sp]),db(sir[int(GO*SR):int((GO+1)*SR)])))
+for a in np.arange(GR,GR+3.5,.5):k=(t>=a)&(t<a+.5);print('%.1f alarm %.0f lullaby %.0f voice %.0f'%(a,db(sir[k]),db(bed[k]),db(vo[k])))

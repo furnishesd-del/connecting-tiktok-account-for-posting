@@ -1,7 +1,7 @@
 # free narration (Kokoro, runs on this machine). Run inside a video folder: python voice.py
 # needs: pip install kokoro-onnx, and KOKORO=folder with voices-v1.0.bin and kt.onnx
 # (kt.onnx is kokoro-v1.0.onnx with the output of /encoder/Clip added as int64 output "duration")
-# reads audio/script.txt: one group a line, "pause before it|text". writes audio/vo.mp3 and audio/words.json
+# reads audio/script.txt: one group a line, "pause before it|text" ("pause@speed|text" to say one line faster). writes audio/vo.mp3 and audio/words.json
 import os,json,subprocess,re,numpy as np
 from kokoro_onnx import Kokoro
 M=os.environ['KOKORO'];k=Kokoro(M+'/kt.onnx',M+'/voices-v1.0.bin');assert k.has_timings
@@ -10,8 +10,8 @@ SR=24000;out=[];T=0;words=[]
 for line in open('audio/script.txt'):
     line=line.strip()
     if not line:continue
-    gap,text=line.split('|',1);g=np.zeros(int(float(gap)*SR),np.float32);out.append(g);T+=len(g)
-    a,sr,t=k.create_timed(text,V,float(os.environ.get('SPEED','.93')),sentence_pause=.3);assert sr==SR
+    gap,text=line.split('|',1);gap,_,sp=gap.partition('@');g=np.zeros(int(float(gap)*SR),np.float32);out.append(g);T+=len(g)
+    a,sr,t=k.create_timed(text,V,float(sp or os.environ.get('SPEED','.93')),sentence_pause=.3);assert sr==SR
     gs=[];cur=None
     for q in t:
         if q.phoneme==' ':cur=None;continue

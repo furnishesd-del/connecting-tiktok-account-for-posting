@@ -105,13 +105,13 @@ function eye(c,x,o){const w=o.wide||0,bl=cl(o.blink||0),ew=54+w*3,eh=lerp(31,49,
   L(c,[[x-34,eh*.7+22+bl*14],[x+6,eh*.7+29+bl*14],[x+40,eh*.7+20+bl*14]],2.2)}
 function mouth(c,m,y,o){const k=o.mw||1
   if(Array.isArray(m)){const[w,hh,te,to]=m;if(hh<5)return mouth(c,'flat',y,{...o,mw:w/46}) // lip sync: [half width, half height, teeth, tongue]
-    S(c,[[0,y-hh*.9],[w*.55,y-hh*.8],[w,y-hh*.1],[w*.62,y+hh*.8],[0,y+hh],[-w*.62,y+hh*.8],[-w,y-hh*.1],[-w*.55,y-hh*.8]],{f:'#15130f',lw:3.8,shade:x=>{if(to>.05)el(x,0,y+hh*(1.15-.5*to),w*.6,hh*.55,'#4a2620');if(te>.05){const H=Math.min(22,hh*.9)*te;for(let i=-3;i<=3;i++){if(o.gap&&i===1)continue;const q=w*.3;S(x,box(i*q-q/2,y-hh,q,H+hh*.12),{f:'#d9d8cb',lw:1.6,sm:false,sk:false})}}}})
+    S(c,[[0,y-hh*.9],[w*.55,y-hh*.8],[w,y-hh*.1],[w*.62,y+hh*.8],[0,y+hh],[-w*.62,y+hh*.8],[-w,y-hh*.1],[-w*.55,y-hh*.8]],{f:'#15130f',lw:3.8,shade:x=>{if(to>.05)el(x,0,y+hh*(1.15-.5*to),w*.6,hh*.55,'#4a2620');if(te>.05){const H=Math.min(22,hh*.9)*te;for(let i=-3;i<=3;i++){if(o.gap&&i===1)continue;const q=w*.3;S(x,box(i*q-q/2,y-hh,q,H+hh*.12),{f:o.teeth||'#d9d8cb',lw:1.6,sm:false,sk:false})}}}})
     L(c,[[-w*.4,y+hh+12],[0,y+hh+16],[w*.4,y+hh+12]],2);return}
   if(m==='smile'||m==='grin'){const gw=(m==='grin'?76:58)*k
-    S(c,[[-gw,y-14],[-gw*.4,y-2],[gw*.4,y-2],[gw,y-16],[gw*.6,y+26],[0,y+(m==='grin'?42:32)],[-gw*.6,y+26]],{f:'#15130f',lw:3.4,shade:x=>{for(let i=-3;i<=3;i++){if(o.gap&&i===1)continue;const tw=gw*.27;S(x,box(i*tw-tw/2,y-14,tw,m==='grin'?30:24),{f:'#d9d8cb',lw:1.8,sm:false,sk:false})}if(m==='grin')for(let i=-2;i<=2;i++)S(x,box(i*gw*.26-gw*.13,y+24,gw*.26,20),{f:'#bfbeb1',lw:1.6,sm:false,sk:false})}})
+    S(c,[[-gw,y-14],[-gw*.4,y-2],[gw*.4,y-2],[gw,y-16],[gw*.6,y+26],[0,y+(m==='grin'?42:32)],[-gw*.6,y+26]],{f:'#15130f',lw:3.4,shade:x=>{for(let i=-3;i<=3;i++){if(o.gap&&i===1)continue;const tw=gw*.27;S(x,box(i*tw-tw/2,y-14,tw,m==='grin'?30:24),{f:o.teeth||'#d9d8cb',lw:1.8,sm:false,sk:false})}if(m==='grin')for(let i=-2;i<=2;i++)S(x,box(i*gw*.26-gw*.13,y+24,gw*.26,20),{f:'#bfbeb1',lw:1.6,sm:false,sk:false})}})
     L(c,[[-gw-10,y-26],[-gw-2,y-12],[-gw+4,y-4]],2.6);L(c,[[gw+10,y-28],[gw+2,y-14],[gw-4,y-4]],2.6)
   }else if(m==='o'||m==='scream'){const a=m==='o'?22:46,b=(m==='o'?24:62)
-    S(c,[[0,y-b*.8],[a*.75,y-b*.5],[a,y+b*.1],[a*.6,y+b*.85],[0,y+b],[-a*.6,y+b*.85],[-a,y+b*.1],[-a*.75,y-b*.5]],{f:'#15130f',lw:4,shade:x=>{if(m==='scream'){for(let i=-2;i<=2;i++)S(x,box(i*16-8,y-b*.8,16,24),{f:'#d9d8cb',lw:1.6,sm:false,sk:false});F(x,[[-40,y+b],[0,y+b*.35],[40,y+b]],'#4a2620',true)}}})
+    S(c,[[0,y-b*.8],[a*.75,y-b*.5],[a,y+b*.1],[a*.6,y+b*.85],[0,y+b],[-a*.6,y+b*.85],[-a,y+b*.1],[-a*.75,y-b*.5]],{f:'#15130f',lw:4,shade:x=>{if(m==='scream'){for(let i=-2;i<=2;i++)S(x,box(i*16-8,y-b*.8,16,24),{f:o.teeth||'#d9d8cb',lw:1.6,sm:false,sk:false});F(x,[[-40,y+b],[0,y+b*.35],[40,y+b]],'#4a2620',true)}}})
     L(c,[[-a*.5,y+b+13],[0,y+b+18],[a*.5,y+b+13]],2)
   }else if(m==='sad'){S(c,[[-48*k,y+14],[-20,y-4],[0,y-2],[20,y-4],[48*k,y+14],[18,y+12],[0,y+14],[-18,y+12]],{f:SK.s,lw:2.6});L(c,[[-20,y+30],[0,y+26],[20,y+30]],2)
   }else{S(c,[[-46*k,y+2],[-18,y-13],[0,y-8],[18,y-13],[48*k,y],[22,y+18],[0,y+23],[-22,y+18]],{f:SK.s,lw:2.2});L(c,[[-48*k,y+2],[-16,y+4],[0,y+8],[18,y+4],[50*k,y-1]],3.2);L(c,[[-14,y+34],[0,y+37],[14,y+34]],1.6)}}
