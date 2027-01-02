@@ -65,6 +65,9 @@ Parts every new video uses. Run them from inside a video's folder.
 - `render.mjs k n`: renders part k of n.
 - `sheet.mjs out.png from to fracs cols`: preview sheet of shots.
 - `voice.py`: free deep narration (Kokoro) from `audio/script.txt`. The top of the file says what it needs.
+- `kit.mjs`: reusable characters, clothes, lighting, glowing eyes and snakes.
+- `load.sh`, `caps.mjs`, `frames.mjs`: check captions and look at single frames.
+- `build.sh Name`, `check.sh Name sheet.png`: make the finished video and check it.
 - `audio.py name`: voice, the alarm once, then the lullaby. Reads `audio/plan.json`, writes `audio/mix.wav`.
 
 `sounds/alarm.mp3` is the alarm that plays when the globe goes grey.
@@ -84,3 +87,39 @@ The Japanese village where dolls replace the people who leave. Finished video: `
 ## nyos
 
 The night Lake Nyos let out its gas, told through a candle on the floor. Finished video: `nyos/Nyos_final.mp4`.
+
+## guanajuato
+
+Mexico: the cemetery that dug people up when the family stopped paying. Finished video: `guanajuato/Guanajuato_final.mp4`.
+
+## kalachi
+
+Kazakhstan: the village where people fell asleep for days. Finished video: `kalachi/Kalachi_final.mp4`.
+
+## jatinga
+
+India: the village where birds fall from the sky on moonless nights. Finished video: `jatinga/Jatinga_final.mp4`.
+
+## snakeisland
+
+Brazil: the island full of vipers. Finished video: `snakeisland/SnakeIsland_final.mp4`.
+
+## ottawa
+
+USA: the girls who licked glowing paintbrushes. Finished video: `ottawa/Ottawa_final.mp4`.
+
+## pien
+
+Poland: the grave with a padlock on the toe. Finished video: `pien/Pien_final.mp4`.
+
+## derinkuyu
+
+Turkey: the underground city behind a basement wall. Finished video: `derinkuyu/Derinkuyu_final.mp4`.
+
+## longyearbyen
+
+Norway: the town where bodies never rot. Finished video: `longyearbyen/Longyearbyen_final.mp4`.
+
+## eyam
+
+England: the plague village that locked itself in. Finished video: `eyam/Eyam_final.mp4`.
